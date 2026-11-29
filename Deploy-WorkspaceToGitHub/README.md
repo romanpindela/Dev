@@ -67,6 +67,11 @@ powershell -ExecutionPolicy Bypass -File .\Deploy-WorkspaceToGitHub.ps1 -Path "C
 | `-GitIgnoreScriptPath` | *(none)* | Local Preparation | No | Auto-detected | Optional path to `Initialize-GitIgnore.ps1` or its directory (defaults to sibling `..\Initialize-GitIgnore\Initialize-GitIgnore.ps1` or `C:\Dane\rpindela\GitHub\Dev\Initialize-GitIgnore\Initialize-GitIgnore.ps1`; implies `-InitializeGitIgnore`). |
 | `-Help` | `-h` | Control Switch | No | `$false` | Displays help manual, metadata, and usage examples, then exits. |
 
+## Screenshots
+
+### Standard Run (Help Menu / No Parameters)
+![Standard Run](assets/Standard_run.jpg)
+
 ## Author
 
 - **Roman Pindela**
