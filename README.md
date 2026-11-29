@@ -61,7 +61,7 @@ The **Dev** repository serves as a centralized hub for modern software developme
 | [Configure-PowerShell](./Configure-PowerShell/README.md) | Provisions PowerShell 5.1 and 7+ profiles with a default workspace directory, `RemoteSigned` policy, and `PSReadLine` history options. | Automates consistent shell profile setup across PS 5.1/7+ and OneDrive-redirected folders. | `Environment Setup` | `User` |
 | [Connect-GitHubCLI](./Connect-GitHubCLI/README.md) | Verifies `git`, installs GitHub CLI via `winget` if absent, and initiates SSH browser authentication (`gh auth login`). | Streamlines installing and authenticating `gh` CLI with SSH on fresh Windows hosts. | `Git & GitHub` | `User (Admin optional)` |
 | [Convert-PS2EXE](./Convert-PS2EXE/README.md) | Auto-elevates, ensures the `ps2exe` module is installed, and compiles a `.ps1` script into a standalone `.exe` binary. | Simplifies distributing PowerShell scripts to environments restricted by `.ps1` policies. | `Build & Packaging` | `Admin` |
-| [Deploy-WorkspaceToGitHub](./Deploy-WorkspaceToGitHub/README.md) | Initializes a local Git repository if needed, creates a public or private GitHub repository via `gh`, and pushes `main`. | Removes multi-step manual `git init`, `gh repo create`, and upstream push friction. | `Git & GitHub` | `User` |
+| [Deploy-WorkspaceToGitHub](./Deploy-WorkspaceToGitHub/README.md) | Optionally prepares `.gitignore` via `Initialize-GitIgnore`, initializes local Git, creates a public/private GitHub repo (with optional `-RepoName`), and pushes `main`. | Removes multi-step manual `.gitignore`, `git init`, `gh repo create`, and upstream push friction. | `Git & GitHub` | `User` |
 | [Enable-GitCommitSigning](./Enable-GitCommitSigning/README.md) | Provisions Ed25519/RSA SSH commit signing, `allowed_signers`, optional `ssh-agent`, GitHub key registration, and signed `-Push`. | Replaces complex GPG/PGP suites with automated native OpenSSH commit signing. | `Security & Signing` | `User (Admin optional)` |
 | [Initialize-GitIgnore](./Initialize-GitIgnore/README.md) | Generates a security-focused `.gitignore` template (with `-WhatIf` support) and optionally scaffolds `.env` and `.local` folders. | Prevents accidental commits of secrets, `.env` files, local scripts, and OS temp artifacts. | `Security & Signing` | `User` |
 | [Invoke-GitHubScript](./Invoke-GitHubScript/README.md) | Auto-elevates, downloads a remote GitHub `.ps1` script (converting `/blob/` URLs to raw), unblocks it, and executes it securely. | Removes manual raw-URL conversion, `Unblock-File`, and execution-policy friction for remote scripts. | `Remote Execution` | `Admin` |
@@ -161,10 +161,10 @@ C:\Dane\rpindela\GitHub\Dev\
 ### 7. Deploy-WorkspaceToGitHub 🚢
 * **Location:** [`Deploy-WorkspaceToGitHub/`](./Deploy-WorkspaceToGitHub/)
 * **Script:** [`Deploy-WorkspaceToGitHub.ps1`](./Deploy-WorkspaceToGitHub/Deploy-WorkspaceToGitHub.ps1)
-* **Description:** Initializes a local directory as a Git repository, creates a public or private GitHub repository via GitHub CLI, configures `origin`, and pushes the primary branch.
+* **Description:** Optionally prepares the local workspace via `Initialize-GitIgnore`, initializes a local directory as a Git repository, creates a public or private GitHub repository (supporting custom `-RepoName`) via GitHub CLI, configures `origin`, and pushes the primary branch.
 * **Usage:**
   ```powershell
-  powershell -ExecutionPolicy Bypass -File .\Deploy-WorkspaceToGitHub\Deploy-WorkspaceToGitHub.ps1 -Path "C:\GitHub\MyProject" -Visibility "private"
+  powershell -ExecutionPolicy Bypass -File .\Deploy-WorkspaceToGitHub\Deploy-WorkspaceToGitHub.ps1 -Path "C:\GitHub\MyProject" -RepoName "MyCustomRepo" -Visibility "private" -InitializeGitIgnore
   ```
 
 ### 8. Enable-GitCommitSigning 🔏
